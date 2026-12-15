@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreQueue · CPU scheduler</title><link rel="stylesheet" href="style.css"></head>
+<body><header><b><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4M19 9h4m-4 6h4M9 12h6"/></svg>CoreQueue</b><div class="tools"><button id="edit">Edit workload</button><button id="export" class="primary">Export metrics ↓</button></div></header>
+<main class="stack">
+<div class="lead row"><div><h1>CPU scheduling lab</h1><p>See who runs next and what the others pay in waiting time.</p></div>
+<select id="preset" aria-label="Workload"><option>Mixed workload</option><option>Convoy effect</option><option>Idle gaps</option><option>Simultaneous arrivals</option><option disabled>Custom</option></select></div>
+<section class="card pad stack"><div class="row"><nav id="policies" aria-label="Scheduling policy"></nav><label>RR quantum <input type="number" id="q" min="1" max="20" value="2"></label></div>
+<div id="metrics" class="metrics"></div>
+<div class="row rule"><h2>Execution timeline</h2><small id="length"></small></div>
+<div class="scroll" id="track"><div id="timeline"></div></div>
+<div class="row"><div class="tools"><button id="play" class="primary">▶ Play</button><button id="prev" aria-label="Step back">−1</button><button id="next" aria-label="Step forward">+1</button><button id="reset">Reset</button><select id="speed" aria-label="Speed"><option value="700">1×</option><option value="350">2×</option><option value="120">6×</option></select></div><strong id="tick"></strong></div>
+<input type="range" id="scrub" min="0" aria-label="Inspect timeline">
+<div class="row" id="snapshot"></div></section>
+<div class="grid layout"><section class="card pad stack"><div class="row"><h2>Process ledger</h2><small>Final metrics · ticks</small></div><div class="scroll"><table><thead><tr><th>Job</th><th>In</th><th>Burst</th><th>Start</th><th>End</th><th>Wait</th><th>Response</th><th>Total</th></tr></thead><tbody id="jobs"></tbody></table></div></section>
+<section class="card pad stack"><div class="row"><h2>Compare policies</h2><select id="rank" aria-label="Compare metric"><option value="wait">Mean wait</option><option value="response">Response</option><option value="turnaround">Turnaround</option><option value="switches">Switches</option></select></div><div id="compare"></div><p id="insight"></p></section></div>
+<details class="card pad"><summary>Scheduling rules &amp; formulas</summary><p>FCFS runs in arrival order. SJF selects the shortest available job and finishes it. SRTF reconsiders the shortest remaining time each tick. Round Robin rotates after the quantum. New arrivals enter before the expired job. Ties use arrival time, then input order.</p><p>Total time = finish − arrival. Wait = total − burst. Response = first start − arrival. Switches count adjacent ticks with different active processes. Idle transitions are excluded. One core, integer ticks, no I/O or switching overhead.</p></details>
+<dialog id="editor" class="stack"><div class="row"><h2>Workload editor</h2><button id="close">Close</button></div><p>Enter name,arrival,burst per line. Up to 16 processes. Names start with a letter. Arrival 0–200, burst 1–100.</p><textarea id="data" rows="9" aria-label="Processes"></textarea><div role="alert" id="error"></div><button id="apply" class="primary">Run comparison</button></dialog>
+</main><footer>CoreQueue · Single-core simulator<a href="https://github.com/MustafaSoyy/corequeue">Source &amp; tests ↗</a></footer><script type="module" src="app.mjs"></script></body></html>
