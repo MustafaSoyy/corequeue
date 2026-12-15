@@ -1,8 +1,12 @@
 # CoreQueue
 
+[![Tests](https://github.com/MustafaSoyy/corequeue/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/MustafaSoyy/corequeue/actions/workflows/test.yml)
+
 **[Launch the scheduler ↗](https://mustafasoyy.github.io/corequeue/)** · [Simulation engine](engine.mjs) · [Tests](engine.test.mjs)
 
 Replay a CPU schedule one tick at a time. Inspect the running process and ready queue, then compare four policies on the same input. Export every process under every policy as CSV.
+
+[![CoreQueue in Chrome](https://github.com/MustafaSoyy/MustafaSoyy/raw/refs/heads/main/corequeue.png)](https://mustafasoyy.github.io/corequeue/)
 
 ## Try the convoy effect
 
