@@ -25,8 +25,21 @@ function seek(time){
   if(x<view.scrollLeft||x>view.scrollLeft+view.clientWidth-5)view.scrollLeft=x-view.clientWidth/3
   if(t===run.time)pause()
 }
+const tune=document.createElement('button')
+tune.type='button'
+tune.className='primary'
+$('insight').after(tune)
 function compare(){
   const key=$('rank').value,values=all.map(r=>r[key]),min=Math.min(...values),max=Math.max(...values,1)
+  // Rank complete simulations, before rounding any displayed numbers.
+  let best=1, score=Infinity
+  for(let q=1;q<=20;q++){
+    const value=simulate(input,'RR',q)[key]
+    if(value<score){score=value;best=q}
+  }
+  tune.textContent='Apply best RR quantum · '+best+' ('+format(score)+')'
+  tune.title='Tests 1–20 on this workload. Ties favor the smallest quantum.'
+  tune.onclick=()=>{$('q').value=best;mode=3;refresh()}
   $('compare').innerHTML=all.map((r,i)=>'<button data-mode="'+i+'">'+r.policy+'<i><span style="width:'+100*r[key]/max+'%;background:'+(r[key]===min?'var(--accent)':'')+'"></span></i><b>'+format(r[key])+'</b></button>').join('')
   $('insight').textContent='Lowest '+$('rank').selectedOptions[0].text.toLowerCase()+' · '+all.filter(r=>r[key]===min).map(r=>r.policy).join(', ')
 }
