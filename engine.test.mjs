@@ -23,3 +23,8 @@ test('work and waiting time conservation over 200 schedules',()=>{
     }
   }
 })
+
+test('reject unreachable arrivals and invalid bursts', () => {
+  for (const [arrival,burst] of [[-1,1],[0,0],[0.5,1],[0,Infinity]])
+    assert.throws(() => simulate([{id:'A',arrival,burst}], 'FCFS'))
+})
