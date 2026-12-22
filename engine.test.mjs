@@ -28,3 +28,9 @@ test('reject unreachable arrivals and invalid bursts', () => {
   for (const [arrival,burst] of [[-1,1],[0,0],[0.5,1],[0,Infinity]])
     assert.throws(() => simulate([{id:'A',arrival,burst}], 'FCFS'))
 })
+
+test('direct API rejects duplicate, invalid and sparse process IDs', () => {
+  const job = {id:'A', arrival:0, burst:1}
+  for (const input of [[job,{...job}], [{...job,id:'<'}], [{...job,id:42}], Array(1), null, {}])
+    assert.throws(() => simulate(input, 'FCFS'))
+})
