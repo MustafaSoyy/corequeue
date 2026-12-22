@@ -16,12 +16,14 @@ export function parse(text){
 }
 
 export function simulate(input,policy,quantum=2){
-  if(!policies.includes(policy)||!Number.isInteger(quantum)||quantum<1||quantum>20||!input.length)
+  if(!policies.includes(policy)||!Number.isInteger(quantum)||quantum<1||quantum>20||!Array.isArray(input)||!input.length)
     throw Error('Invalid simulation parameters')
-  if(input.length>16 || input.some(p=>
+  if(input.length>16 || Array.from(input).some(p=>
     !Number.isInteger(p?.arrival)||p.arrival<0||p.arrival>200||
     !Number.isInteger(p.burst)||p.burst<1||p.burst>100
   ))throw Error('Invalid arrival or burst duration')
+  if(input.some(p=>typeof p.id!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,9}$/.test(p.id))||new Set(input.map(p=>p.id)).size!==input.length)
+    throw Error('Process names must be valid and unique')
   const jobs=input.map((p,index)=>({...p,index,left:p.burst}))
   const pending=jobs.slice().sort((a,b)=>a.arrival-b.arrival)
   const ready=[],frames=[],segments=[]
